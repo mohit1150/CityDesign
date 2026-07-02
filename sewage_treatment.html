@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study - Sewage Treatment and Algorithms</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eaf4fc, #f9fafe);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Container Styling */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #28a745;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        p, ul li {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 25px;
+            list-style: disc;
+        }
+
+        ul li {
+            margin: 10px 0;
+        }
+
+        /* Highlight Section */
+        .highlight {
+            background: #f1faff;
+            border-left: 5px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #28a745;
+            color: white;
+        }
+
+        /* Graph Styling */
+        .graph-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        svg {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #f9f9f9;
+        }
+
+        /* Footer Styling */
+        .footer {
+            text-align: center;
+            padding: 15px 0;
+            background: #f1f1f1;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            p, ul li {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Sewage Treatment and Algorithms for Sustainable Solutions</h1>
+            <p>Applying algorithms for sewage treatment, sorting, and finding shortest paths</p>
+        </div>
+
+        <!-- Sewage Treatment Overview -->
+        <section>
+            <h2>Overview of Sewage Treatment</h2>
+            <p>Sewage treatment is essential for public health, environmental protection, and resource management. By using advanced algorithms, sewage treatment plants can optimize their operations and improve efficiency.</p>
+            <div class="highlight">
+                <p><strong>Goal 6.3:</strong> By 2030, improve water quality by reducing pollution, eliminating dumping, and minimizing the release of hazardous chemicals and materials, halving the proportion of untreated wastewater.</p>
+                <p><strong>Indicator 6.3.1:</strong> Proportion of wastewater treated safely.</p>
+            </div>
+        </section>
+
+        <!-- Algorithms Used for Sewage Treatment -->
+        <section>
+            <h2>Algorithms for Sewage Treatment and Sorting</h2>
+            <p>Several algorithms can be applied in the context of sewage treatment for optimization, resource allocation, and network design. These algorithms help in optimizing the performance of treatment plants and managing the distribution of treated wastewater.</p>
+
+            <h3><a href="Dijkstra's-Algorithm.html">1. Dijkstra’s Algorithm</a>:</h3>
+            <p><strong>Application:</strong> Dijkstra’s Algorithm is commonly used for finding the shortest path in a network. In the case of sewage treatment, it can optimize the flow of wastewater within treatment plants or between different stages of the treatment process, minimizing energy usage and maximizing efficiency.</p>
+
+            <h3><a href="quick-sort.html">2. Quick Sort</a>:</h3>
+            <p><strong>Application:</strong> Quick Sort is a fast and efficient sorting algorithm. It can be used to sort sensor data coming from various points in the sewage treatment process. Sorting data like flow rates, chemical levels, or temperature helps in decision-making for effective treatment management.</p>
+
+            <h3><a href="merge-sort.html">3. Merge Sort</a>:</h3>
+            <p><strong>Application:</strong> Merge Sort is another sorting algorithm, especially effective for large datasets. It can be applied to sort large volumes of data from sewage treatment plants to help prioritize tasks, such as treatment stages or resource allocation.</p>
+
+            <h3><a href="dfs.html">4. Depth-First Search (DFS)</a>:</h3>
+            <p><strong>Application:</strong> DFS is a graph traversal algorithm. In sewage treatment, it can be used to explore different paths in the network of pipes or treatment stages. By exploring all possible treatment paths, DFS helps identify the most efficient flow for wastewater treatment.</p>
+
+            <h3><a href="floyd-warshall-algorithm.html">5. Floyd-Warshall Algorithm</a>:</h3>
+            <p><strong>Application:</strong> The Floyd-Warshall algorithm is a dynamic programming algorithm used to find the shortest paths between all pairs of nodes in a graph. In the context of sewage treatment, it can be used to analyze the entire system’s flow network, ensuring that all points of wastewater treatment are optimally connected.</p>
+
+        </section>
+
+        <!-- Table of Sewage Treatment Stages -->
+        <section>
+            <h2>Sewage Treatment Stages</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Process</th>
+                        <th>Duration (Hours)</th>
+                        <th>Key Algorithm Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primary Treatment</td>
+                        <td>Removal of large particles and debris from sewage.</td>
+                        <td>2</td>
+                        <td>DFS</td>
+                    </tr>
+                    <tr>
+                        <td>Secondary Treatment</td>
+                        <td>Biological treatment to remove dissolved and suspended organic matter.</td>
+                        <td>4</td>
+                        <td>Dijkstra's Algorithm</td>
+                    </tr>
+                    <tr>
+                        <td>Tertiary Treatment</td>
+                        <td>Advanced filtration to remove remaining contaminants.</td>
+                        <td>3</td>
+                        <td>Floyd-Warshall</td>
+                    </tr>
+                    <tr>
+                        <td>Disinfection</td>
+                        <td>Chlorination or UV treatment to kill pathogens.</td>
+                        <td>1</td>
+                        <td>Quick Sort</td>
+                    </tr>
+                    <tr>
+                        <td>Final Disposal</td>
+                        <td>Disposal of treated water back to the environment or for reuse.</td>
+                        <td>1</td>
+                        <td>Merge Sort</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Graph Section -->
+        <section>
+            <h2>Network of Sewage Treatment Stages</h2>
+            <div class="graph-container">
+                <svg width="500" height="400">
+                    <!-- Nodes representing stages -->
+                    <circle cx="250" cy="50" r="30" fill="#28a745" />
+                    <text x="240" y="55" fill="#fff" font-size="12" font-family="Arial">Primary</text>
+
+                    <circle cx="150" cy="150" r="30" fill="#007bff" />
+                    <text x="135" y="155" fill="#fff" font-size="12" font-family="Arial">Secondary</text>
+
+                    <circle cx="350" cy="150" r="30" fill="#ffc107" />
+                    <text x="335" y="155" fill="#fff" font-size="12" font-family="Arial">Tertiary</text>
+
+                    <circle cx="250" cy="300" r="30" fill="#6c757d" />
+                    <text x="225" y="305" fill="#fff" font-size="12" font-family="Arial">Disinfection</text>
+
+                    <circle cx="150" cy="350" r="30" fill="#17a2b8" />
+                    <text x="135" y="355" fill="#fff" font-size="12" font-family="Arial">Final Disposal</text>
+
+                    <!-- Edges representing process flow -->
+                    <line x1="250" y1="50" x2="150" y2="150" stroke="#333" stroke-width="2" />
+                    <line x1="250" y1="50" x2="350" y2="150" stroke="#333" stroke-width="2" />
+                    <line x1="150" y1="150" x2="250" y2="300" stroke="#333" stroke-width="2" />
+                    <line x1="350" y1="150" x2="250" y2="300" stroke="#333" stroke-width="2" />
+                    <line x1="250" y1="300" x2="150" y2="350" stroke="#333" stroke-width="2" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2024 Sewage Treatment Case Study - Algorithmic Solutions for Sustainable Development. All rights reserved.
+        </div>
+    </div>
+</body>
+</html>

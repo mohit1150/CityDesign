@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDG Target 11.5.1: Disaster Risk Reduction through Dams and Water Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .code-block {
+            background-color: #f4f4f4;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        h2 {
+            color: #007bff;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .graph-container {
+            margin-top: 30px;
+            text-align: center;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>SDG Target 11.5.1: Reduce Disaster-Related Impacts, Including Water Management</h1>
+        <p><strong>Explanation:</strong> Dams are critical for flood control, water supply, and climate resilience. The goal is to reduce disaster risks and optimize water flow through proper water management. In this solution, we model the water management network using a graph and apply Bellman-Ford’s algorithm to find optimal water flow paths between dams, rivers, and floodplains.</p>
+
+        <h2>Problem Description</h2>
+        <p>This problem can be modeled using a graph where nodes represent dams, rivers, and floodplains. The edges represent water flow, with associated costs (e.g., flood risk, water transfer cost). Bellman-Ford’s algorithm can then be used to compute the minimum cost of water flow, ensuring disaster risk reduction and efficient water management.</p>
+
+        <h2>City Design (1500 km²)</h2>
+        <p>The city design consists of a total area of 1500 square kilometers. For water management, we will model key dams, rivers, and floodplains that interact in a connected network.</p>
+        
+        <h3>Key Dams and Water Management Components</h3>
+        <p>Below is a table representing key components of the city's water management system:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Location (Latitude, Longitude)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Dam 1</td>
+                    <td>Dam</td>
+                    <td>Main water source for flood control</td>
+                    <td>12.345, 67.890</td>
+                </tr>
+                <tr>
+                    <td>Dam 2</td>
+                    <td>Dam</td>
+                    <td>Water storage for agriculture</td>
+                    <td>12.100, 67.800</td>
+                </tr>
+                <tr>
+                    <td>River A</td>
+                    <td>River</td>
+                    <td>Primary water flow path connecting Dam 1 to Dam 2</td>
+                    <td>12.150, 67.850</td>
+                </tr>
+                <tr>
+                    <td>Floodplain X</td>
+                    <td>Floodplain</td>
+                    <td>Flood control and water absorption area</td>
+                    <td>12.200, 67.900</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Graph Representation of Water Management</h2>
+        <p>Below is a simplified graph of the water management system, where each node represents a dam, river, or floodplain, and the edges represent water flow.</p>
+
+        <div class="graph-container" id="graph"></div>
+
+        <h2>C++ Code Implementation for Bellman-Ford Algorithm</h2>
+        <p>The following C++ code implements the water management network using Bellman-Ford's algorithm:</p>
+
+        <div class="code-block">
+            <pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;climits&gt;
+
+using namespace std;
+
+class Graph {
+public:
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; adj;
+
+    Graph(int n) {
+        adj.resize(n);
+    }
+
+    void add_edge(int from, int to, int cost) {
+        adj[from].push_back({to, cost});
+        adj[to].push_back({from, cost});
+    }
+
+    vector&lt;int&gt; bellmanFord(int start, int n) {
+        vector&lt;int&gt; dist(n, INT_MAX);
+        dist[start] = 0;
+
+        for (int i = 1; i &lt; n; i++) {
+            for (int u = 0; u &lt; n; u++) {
+                for (auto neighbor : adj[u]) {
+                    int v = neighbor.first;
+                    int weight = neighbor.second;
+                    if (dist[u] != INT_MAX &amp;&amp; dist[u] + weight &lt; dist[v]) {
+                        dist[v] = dist[u] + weight;
+                    }
+                }
+            }
+        }
+
+        for (int u = 0; u &lt; n; u++) {
+            for (auto neighbor : adj[u]) {
+                int v = neighbor.first;
+                int weight = neighbor.second;
+                if (dist[u] != INT_MAX &amp;&amp; dist[u] + weight &lt; dist[v]) {
+                    cout &lt;&lt; "Graph contains negative weight cycle\n";
+                    return dist;
+                }
+            }
+        }
+
+        return dist;
+    }
+};
+
+int main() {
+    Graph graph(5);
+
+    graph.add_edge(0, 2, 10);  
+    graph.add_edge(0, 1, 5);   
+    graph.add_edge(2, 3, 7);   
+    graph.add_edge(1, 3, 3);   
+    graph.add_edge(3, 4, 2);   
+
+    vector&lt;int&gt; distances = graph.bellmanFord(0, 5);
+
+    cout &lt;&lt; "Minimum cost for each area from 'Dam 1':\n";
+    for (int i = 0; i &lt; distances.size(); i++) {
+        cout &lt;&lt; "Area " &lt;&lt; i &lt;&lt; ": " &lt;&lt; distances[i] &lt;&lt; endl;
+    }
+
+    return 0;
+}
+            </pre>
+        </div>
+
+        <h2>Heap Sort Algorithm</h2>
+        <p>The following C++ code implements the Heap Sort algorithm:</p>
+
+        <div class="code-block">
+            <pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void heapify(vector&lt;int&gt;&amp; arr, int n, int i) {
+    int largest = i;
+    int left = 2 * i + 1;
+    int right = 2 * i + 2;
+
+    if (left &lt; n &amp;&amp; arr[left] &gt; arr[largest]) {
+        largest = left;
+    }
+
+    if (right &lt; n &amp;&amp; arr[right] &gt; arr[largest]) {
+        largest = right;
+    }
+
+    if (largest != i) {
+        swap(arr[i], arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(vector&lt;int&gt;&amp; arr) {
+    int n = arr.size();
+
+    // Build max heap
+    for (int i = n / 2 - 1; i &gt;= 0; i--) {
+        heapify(arr, n, i);
+    }
+
+    // One by one extract elements from heap
+    for (int i = n - 1; i &gt;= 0; i--) {
+        swap(arr[0], arr[i]);  // Move current root to end
+        heapify(arr, i, 0);  // call max heapify on the reduced heap
+    }
+}
+
+int main() {
+    vector&lt;int&gt; arr = {12, 11, 13, 5, 6, 7};
+    heapSort(arr);
+    
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+            </pre>
+        </div>
+
+        <h2>Binary Search Tree (BST) Algorithm</h2>
+        <p>The following C++ code implements a Binary Search Tree (BST):</p>
+
+        <div class="code-block">
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int key;
+    Node* left, * right;
+    Node(int value) {
+        key = value;
+        left = right = nullptr;
+    }
+};
+
+Node* insert(Node* root, int key) {
+    if (root == nullptr) {
+        return new Node(key);
+    }
+    if (key < root->key) {
+        root->left = insert(root->left, key);
+    } else {
+        root->right = insert(root->right, key);
+    }
+    return root;
+}
+
+void inorder(Node* root) {
+    if (root != nullptr) {
+        inorder(root->left);
+        cout << root->key << " ";
+        inorder(root->right);
+    }
+}
+
+int main() {
+    Node* root = nullptr;
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 20);
+    insert(root, 40);
+    insert(root, 70);
+    insert(root, 60);
+    insert(root, 80);
+
+    cout << "Inorder traversal of BST: ";
+    inorder(root);
+    cout << endl;
+
+    return 0;
+}
+            </pre>
+        </div>
+
+        <h2>Bubble Sort Algorithm</h2>
+        <p>The following C++ code implements the Bubble Sort algorithm:</p>
+
+        <div class="code-block">
+            <pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+void bubbleSort(vector&lt;int&gt;&amp; arr) {
+    int n = arr.size();
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - i - 1; j++) {
+            if (arr[j] &gt; arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+int main() {
+    vector&lt;int&gt; arr = {64, 34, 25, 12, 22, 11, 90};
+    bubbleSort(arr);
+    
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; arr.size(); i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+            </pre>
+        </div>
+
+        <footer>
+            <p>SDG Target 11.5.1: Disaster Risk Reduction and Water Management</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script>
+        // Create the data for nodes and edges
+        var nodes = new vis.DataSet([
+            { id: 0, label: 'Dam 1', x: 0, y: 0 },
+            { id: 1, label: 'Dam 2', x: 200, y: 0 },
+            { id: 2, label: 'River A', x: 100, y: 100 },
+            { id: 3, label: 'Floodplain X', x: 100, y: 200 }
+        ]);
+
+        var edges = new vis.DataSet([
+            { from: 0, to: 1, label: 'Flow 10' },
+            { from: 0, to: 2, label: 'Flow 5' },
+            { from: 2, to: 3, label: 'Flow 3' },
+            { from: 1, to: 3, label: 'Flow 7' }
+        ]);
+
+        // Create the network
+        var container = document.getElementById('graph');
+        var data = { nodes: nodes, edges: edges };
+        var options = {
+            physics: false,  // Disable physics to keep the nodes in fixed positions
+            edges: {
+                smooth: {
+                    type: 'continuous'
+                }
+            }
+        };
+        var network = new vis.Network(container, data, options);
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Cases and SDG Mapping</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9f9f9, #eaf4fc);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-top: 20px;
+            font-size: 1.8rem;
+        }
+
+        .accordion {
+            background-color: #f1f1f1;
+            color: #444;
+            cursor: pointer;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: none;
+            text-align: left;
+            outline: none;
+            transition: background-color 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .accordion:hover {
+            background-color: #ddd;
+        }
+
+        .panel {
+            padding: 0 10px;
+            display: none;
+            background-color: #f9f9f9;
+            overflow: hidden;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        a {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-decoration: none;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        a:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .case-links {
+            display: flex;
+            flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.case-link {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 12px 20px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.case-link:hover {
+    background: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+}
+
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accordions = document.querySelectorAll('.accordion');
+            accordions.forEach(accordion => {
+                accordion.addEventListener('click', function () {
+                    this.classList.toggle('active');
+                    const panel = this.nextElementSibling;
+                    panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Mapping Business Cases to SDG Targets and Indicators</h1>
+
+        <!-- Case 1: Electricity (Solar) -->
+        <button class="accordion">Case 1: Electricity (Solar)</button>
+        <div class="panel">
+            <p><strong>Target 11.6:</strong> By 2030, reduce the adverse per capita environmental impact of cities, including by paying special attention to air quality and municipal and other waste management.</p>
+            <p><strong>Indicator 11.6.2:</strong> Annual mean levels of fine particulate matter (e.g., PM2.5 and PM10) in cities (population weighted).</p>
+        </div>
+
+        <!-- Case 2: Sewage Treatment -->
+        <button class="accordion">Case 2: Sewage Treatment</button>
+        <div class="panel">
+            <p><strong>Target 11.6:</strong> By 2030, reduce the adverse per capita environmental impact of cities, including by paying special attention to air quality and municipal and other waste management.</p>
+            <p><strong>Indicator 11.6.1:</strong> Proportion of urban solid waste regularly collected and with adequate final discharge out of total urban solid waste generated, by cities.</p>
+        </div>
+
+        <!-- Case 3: Garbage (Recycle) -->
+        <button class="accordion">Case 3: Garbage (Recycle)</button>
+        <div class="panel">
+            <p><strong>Target 11.6:</strong> By 2030, reduce the adverse per capita environmental impact of cities, including by paying special attention to air quality and municipal and other waste management.</p>
+            <p><strong>Indicator 11.6.1:</strong> Proportion of urban solid waste regularly collected and with adequate final discharge out of total urban solid waste generated, by cities.</p>
+        </div>
+
+        <!-- Case 4: Police Station -->
+        <button class="accordion">Case 4: Police Station</button>
+        <div class="panel">
+            <p><strong>Target 11.7:</strong> By 2030, provide universal access to safe, inclusive, and accessible, green, and public spaces, particularly for women and children, older persons, and persons with disabilities.</p>
+            <p><strong>Indicator 11.7.2:</strong> Proportion of persons victimized by physical or sexual harassment, by sex, age, disability status, and place of occurrence.</p>
+        </div>
+
+        
+        <h2>Refined Business Cases Based on SDGs</h2>
+
+        <div class="case-links">
+            <a href="electricity1.html" target="_blank" class="case-link">Case 1: Electricity (Solar)</a>
+            <a href="sewage_treatment.html" target="_blank" class="case-link">Case 2: Sewage Treatment</a>
+            <a href="garbage_recycle.html" target="_blank" class="case-link">Case 3: Garbage (Recycle)</a>
+            <a href="police_station.html" target="_blank" class="case-link">Case 4: Police Station</a>
+        </div>
+
+        <a href="index.html">Back to Main Page</a>
+    </div>
+
+    <div class="footer">
+        &copy; 2024 Business Cases and SDG Mapping. All rights reserved.
+    </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort in C++</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #007bff;
+        }
+
+        .code-container {
+            background-color: #2d2d2d;
+            color: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: "Courier New", Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 1rem;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .result {
+            font-size: 1.2rem;
+            color: #333;
+            text-align: center;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>C++ Code: Bubble Sort</h1>
+
+        <div class="description">
+            <p>This is a C++ implementation of the Bubble Sort algorithm. It sorts an array of integers in ascending order.</p>
+            <p>Click the button below to see how Bubble Sort works on a sample array.</p>
+        </div>
+
+        <!-- Displaying the C++ code -->
+        <div class="code-container">
+            <code>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Function to perform Bubble Sort
+void bubbleSort(int arr[], int n) {
+    // Outer loop for each pass through the array
+    for (int i = 0; i &lt; n - 1; i++) {
+        // Inner loop for comparing adjacent elements
+        for (int j = 0; j &lt; n - i - 1; j++) {
+            // If the element is greater than the next element, swap them
+            if (arr[j] &gt; arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+// Function to print the array
+void printArray(int arr[], int n) {
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    cout &lt;&lt; "Original Array: ";
+    printArray(arr, n);
+    
+    bubbleSort(arr, n);  // Calling Bubble Sort
+    
+    cout &lt;&lt; "Sorted Array: ";
+    printArray(arr, n);  // Printing the sorted array
+    
+    return 0;
+}
+            </code>
+        </div>
+
+        <div class="button-container">
+            <button onclick="performBubbleSort()">Sort Array</button>
+        </div>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        // JavaScript implementation of Bubble Sort for interactive demo
+        function bubbleSort(arr) {
+            let n = arr.length;
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    if (arr[j] > arr[j + 1]) {
+                        let temp = arr[j];
+                        arr[j] = arr[j + 1];
+                        arr[j + 1] = temp;
+                    }
+                }
+            }
+        }
+
+        function performBubbleSort() {
+            let arr = [64, 34, 25, 12, 22, 11, 90];
+            let originalArray = arr.slice();
+            
+            // Bubble Sort the array
+            bubbleSort(arr);
+
+            // Display the result
+            document.getElementById("result").innerHTML = 
+                "Original Array: " + originalArray.join(" ") + "<br>" + 
+                "Sorted Array: " + arr.join(" ");
+        }
+    </script>
+</body>
+</html>
